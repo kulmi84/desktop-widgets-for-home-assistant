@@ -30,9 +30,12 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
                     Schedule(id, () => active.TryGetValue(id, out var widget)
                         ? UpdateAsync(id, widget.Definition, widget.Size) : Task.CompletedTask, skipIfBusy: true);
         }, null, TimeSpan.FromSeconds(15), TimeSpan.FromSeconds(15));
-        // After a provider restart the host does not repeat CreateWidget for widgets it already shows.
-        _ = Task.Run(RecoverWidgets);
     }
+
+    // After a provider restart the host does not repeat CreateWidget for widgets it already shows.
+    // Call this only after the COM class is registered: the widget service may be waiting for that
+    // registration, so querying it earlier can stall the provider start.
+    internal void StartRecovery() => _ = Task.Run(RecoverWidgets);
 
     void RecoverWidgets()
     {

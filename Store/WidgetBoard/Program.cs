@@ -19,6 +19,7 @@ static class Program
             var factory = new WidgetFactory();
             Marshal.ThrowExceptionForHR(CoRegisterClassObject(in ProviderId, factory, 4, 1, out uint cookie));
             WidgetDiagnostics.Record("Provider COM class registered");
+            factory.Provider.StartRecovery();
             try { Thread.Sleep(Timeout.Infinite); }
             finally
             {
@@ -58,6 +59,8 @@ interface IClassFactory
 sealed class WidgetFactory : IClassFactory
 {
     readonly WidgetProvider provider = new();
+
+    internal WidgetProvider Provider => provider;
 
     public int CreateInstance(IntPtr outer, in Guid iid, out IntPtr result)
     {
