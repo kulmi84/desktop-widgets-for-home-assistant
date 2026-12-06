@@ -766,10 +766,6 @@ sealed class Options : Form
             (uri.Scheme != "http" && uri.Scheme != "https") ||
             uri.UserInfo.Length != 0 || uri.Query.Length != 0 || uri.Fragment.Length != 0)
             throw new ArgumentException(UiText.Get("Bitte eine gültige HTTP- oder HTTPS-Adresse eingeben.", "Enter a valid HTTP or HTTPS address."));
-        // Without a port the address silently falls back to 80/443, while Home Assistant usually listens on 8123.
-        if (!HasExplicitPort(address.Text.Trim()))
-            throw new ArgumentException(UiText.Get("Bitte die Adresse mit Port angeben, z. B. https://192.168.1.10:8123.",
-                "Enter the address with its port, e.g. https://192.168.1.10:8123."));
         return uri;
     }
 
@@ -925,7 +921,7 @@ sealed class Options : Form
         try
         {
             Uri uri = ReadAddress();
-            // StrongPort keeps :443/:80 as well; AbsoluteUri would drop them and the next save would ask for a port again.
+            // StrongPort keeps :443/:80 visible in the saved address; AbsoluteUri would drop them.
             var next = new Settings { Url = uri.GetComponents(UriComponents.Scheme | UriComponents.Host |
                 UriComponents.StrongPort | UriComponents.Path, UriFormat.UriEscaped), Entities = new string[4] };
             for (int i = 0; i < entities.Length; i++)
@@ -947,6 +943,17 @@ sealed class Options : Form
             else throw new ArgumentException(UiText.Get("Bitte einen Zugriffstoken für diese Adresse eingeben.", "Enter an access token for this address."));
 
             next.Appearance = ReadAppearance();
+            // Without a port the connection uses 80/443, while Home Assistant listens on 8123 by default.
+            // Proxies and Nabu Casa legitimately use the default port, so this only asks once instead of refusing.
+            if (!HasExplicitPort(address.Text.Trim()) && MessageBox.Show(this,
+                    string.Format(UiText.Get(
+                        "Die Adresse enthält keinen Port. Es wird Port {0} verwendet.\n\nHome Assistant läuft standardmäßig auf Port 8123 (z. B. https://192.168.1.10:8123). Trotzdem speichern?",
+                        "The address has no port. Port {0} will be used.\n\nHome Assistant listens on port 8123 by default (e.g. https://192.168.1.10:8123). Save anyway?"), uri.Port),
+                    Text, MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            {
+                address.Focus();
+                return;
+            }
             next.Save();
             Result = next;
             DialogResult = DialogResult.OK;
