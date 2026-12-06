@@ -8,6 +8,37 @@ Unabhängige Windows-App für Home Assistant. Die Widgets liegen frei positionie
 
 **Quellcode-Stand Version 1.1.0 · Build 0312.2.** Die App ist auf Deutsch und Englisch verfügbar. Die Sprache lässt sich in den Programmeinstellungen wählen.
 
+## Windows-Widgetboard
+
+Die MSIX-Ausgabe bietet unter Windows 11 ein natives **Home Assistant**-Widget für das Widgetboard. Die frei positionierbaren Desktop-Widgets sind weiterhin über das Infobereichssymbol verfügbar.
+
+1. In der App unter **Einstellungen → Verbindung einrichten…** mit Home Assistant verbinden.
+2. Unter **Einstellungen → Windows-Widgetboard…** bis zu drei Entitäten auswählen und speichern. Sensoren und Binärsensoren zeigen ihren Zustand an. Schalter, Lampen, Helfer vom Typ `input_boolean` und Ventilatoren lassen sich ein- und ausschalten.
+3. Das Windows-Widgetboard über die Taskleiste oder mit **Windows + W** öffnen und **Home Assistant** hinzufügen.
+
+Das Widget aktualisiert die Werte beim Öffnen und alle 15 Sekunden, solange es aktiv ist. Windows zeichnet die Karte in der aktuellen Anzeigeskalierung und im gewählten Windows-Design.
+
+Unter **Einstellungen → Windows-Widgetboard… → Neue Kachel** lassen sich weitere Home-Assistant-Kacheln mit eigenem Namen und eigener Entitätsauswahl speichern. Im Board für jede Kachel erneut **Home Assistant** hinzufügen. Über **… → Widget anpassen** lässt sich die Zuordnung ändern. Beide Widget-Typen bieten **Klein**, **Mittel** und **Groß**.
+In den Widgetboard-Einstellungen lässt sich pro Home-Assistant-Kachel unter **Darstellung** zwischen **Liste** und **Große Werte** wählen. Kontakte mit einer passenden Home-Assistant-Geräteklasse zeigen **Offen** oder **Geschlossen** an.
+Entitäten vom Typ `button` und `input_button` lösen auf der Kachel über **Drücken** die zugehörige Home-Assistant-Aktion aus.
+
+Als zweites Widget steht **Solaranlage** zur Auswahl. Es zeigt PV-Erzeugung, Hausverbrauch und Akkustand in der Anordnung der Echo-Show-Kachel. Die Sensoren werden in den Einstellungen der frei platzierbaren **Solar**-Kachel ausgewählt. Für **PV + BKW** dort einen Sensor für die gemeinsame Erzeugung wählen.
+Unter **Einstellungen → Windows-Widgetboard… → Solaranlage · Nachkommastellen** lässt sich jeder Messwert automatisch oder mit 0 bis 6 Nachkommastellen anzeigen.
+
+### Bilder aus der lokalen Widgetboard-Vorschau
+
+![Windows-Widgetboard mit Garagenstatus, Türen und zwei Solarkacheln](docs/screenshots/windows-widgetboard-uebersicht-2611.1.png)
+
+| Schalter | Sensoren |
+| --- | --- |
+| ![Schalter und Beleuchtung](docs/screenshots/SwitchesPickerPreview.png) | ![Messwerte und Garagentorstatus](docs/screenshots/SensorsPickerPreview.png) |
+
+| Schalter und Sensoren | Solaranlage |
+| --- | --- |
+| ![Kombinierte Kachel für Schalter und Sensoren](docs/screenshots/MixedPickerPreview.png) | ![Solaranlage mit Live- und Tageswerten](docs/screenshots/SolarPickerPreviewV2.png) |
+
+[Weiterer Screenshot der Solaranlage im Widgetboard](docs/screenshots/windows-widgetboard-solaranlage.png)
+
 ## Automatisch einblenden, wenn eine Tür oder ein Garagentor offen ist
 
 Das Fenster-Tür-Widget muss nicht dauerhaft Platz auf dem Desktop belegen: Sobald mindestens ein ausgewählter Kontakt offen ist, erscheint es automatisch. Sind alle Kontakte wieder geschlossen, verschwindet es wieder. Das funktioniert beispielsweise mit einem Garagentor, einer Kellertür oder einem Fensterkontakt.
@@ -105,3 +136,9 @@ Zum Paketieren mit dem Windows SDK die Paketidentität und die Herausgeberdaten 
     powershell -NoProfile -File Store\Build-Msix.ps1 -IdentityName "PAKETNAME" -Publisher "CN=HERAUSGEBER-ID" -PublisherDisplayName "HERAUSGEBERNAME"
 
 Das Paket liegt anschließend im Ordner artifacts. Die lokale Vorschauidentität dient zur Buildprüfung. Für die Veröffentlichung das Paket mit den zugewiesenen Identitätsdaten neu bauen und in Partner Center einreichen.
+
+## Windows Widgets · Version 1.1.0 Build 2811.4
+
+![Windows Widgets Board mit Solarkachel, Sensoren und zwei Spalten](docs/screenshots/2811.4/windows-widgets-2811.4.png)
+
+[Solarkachel](docs/screenshots/2811.4/solar-settings-2811.4.png) · [Zwei Spalten](docs/screenshots/2811.4/two-column-settings-2811.4.png) · [Sensoren](docs/screenshots/2811.4/sensor-settings-2811.4.png) · [Versionshinweise DE/EN](docs/Store-Neuerungen-2811.4-DE-EN.txt)
