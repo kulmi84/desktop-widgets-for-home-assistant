@@ -766,7 +766,23 @@ sealed class Options : Form
             (uri.Scheme != "http" && uri.Scheme != "https") ||
             uri.UserInfo.Length != 0 || uri.Query.Length != 0 || uri.Fragment.Length != 0)
             throw new ArgumentException(UiText.Get("Bitte eine gültige HTTP- oder HTTPS-Adresse eingeben.", "Enter a valid HTTP or HTTPS address."));
+        // Without a port the address silently falls back to 80/443, while Home Assistant usually listens on 8123.
+        if (!HasExplicitPort(address.Text.Trim()))
+            throw new ArgumentException(UiText.Get("Bitte die Adresse mit Port angeben, z. B. https://192.168.1.10:8123.",
+                "Enter the address with its port, e.g. https://192.168.1.10:8123."));
         return uri;
+    }
+
+    static bool HasExplicitPort(string text)
+    {
+        int start = text.IndexOf("://", StringComparison.Ordinal);
+        if (start < 0) return false;
+        string authority = text.Substring(start + 3);
+        int end = authority.IndexOfAny(new[] { '/', '?', '#' });
+        if (end >= 0) authority = authority.Substring(0, end);
+        int hostEnd = authority.StartsWith("[", StringComparison.Ordinal) ? authority.IndexOf(']') : -1;
+        int colon = authority.IndexOf(':', hostEnd + 1);
+        return colon >= 0 && colon < authority.Length - 1;
     }
 
     bool CanReuseToken(Uri uri)
@@ -909,7 +925,9 @@ sealed class Options : Form
         try
         {
             Uri uri = ReadAddress();
-            var next = new Settings { Url = uri.AbsoluteUri, Entities = new string[4] };
+            // StrongPort keeps :443/:80 as well; AbsoluteUri would drop them and the next save would ask for a port again.
+            var next = new Settings { Url = uri.GetComponents(UriComponents.Scheme | UriComponents.Host |
+                UriComponents.StrongPort | UriComponents.Path, UriFormat.UriEscaped), Entities = new string[4] };
             for (int i = 0; i < entities.Length; i++)
             {
                 string entity = entities[i].Text.Trim().ToLowerInvariant();
