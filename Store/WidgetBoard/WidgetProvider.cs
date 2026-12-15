@@ -127,6 +127,7 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
 
     string? SelectInitialProfile(string id, string definition)
     {
+
         string? profileId = null;
         bool solar = IsSolar(definition);
         if (!solar && !IsHomeAssistant(definition)) return null;
@@ -149,10 +150,19 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
                 var assigned = WidgetManager.GetDefault().GetWidgetInfos()
                     .Where(widget => widget.WidgetContext.Id != id && (solar
                         ? IsSolar(widget.WidgetContext.DefinitionId) : widget.WidgetContext.DefinitionId == definition))
+                    .Where(widget => !solar || pendingProfiles.ContainsKey(widget.WidgetContext.Id) ||
+                        !string.IsNullOrEmpty(widget.CustomState) ||
+                        (!awaitingFirstCard.ContainsKey(widget.WidgetContext.Id) && !string.IsNullOrEmpty(widget.Template)))
                     .Select(widget => pendingProfiles.TryGetValue(widget.WidgetContext.Id, out string? pending)
                         ? pending : ProfileId(widget.CustomState))
                     .ToHashSet(StringComparer.Ordinal);
-                // A profile may be shown more than once; when all are in use, a further widget starts with the first one.
+                if (solar)
+                {
+                    // Windows owns each pin. Reusing a profile must never delete a new instance.
+                    var available = choices.FirstOrDefault(profile => !assigned.Contains(profile.Id)) ?? choices[0];
+                    pendingProfiles[id] = available.Id;
+                    return available.Id;
+                }
                 profileId = (matching.Length == 0 ? choices : matching)
                     .FirstOrDefault(profile => !assigned.Contains(profile.Id))?.Id ?? "";
                 if (!solar && matching.Length != 0 && matching.All(profile => assigned.Contains(profile.Id)))

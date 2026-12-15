@@ -1503,9 +1503,7 @@ sealed class SolarTile : Form
                     g.PixelOffsetMode = PixelOffsetMode.None;
                     g.TextRenderingHint = opacity == 100
                         ? System.Drawing.Text.TextRenderingHint.ClearTypeGridFit
-                        : opacity == 0
-                            ? System.Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit
-                            : System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                        : System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
                     var textState = g.Save();
                     float textRight = appearance.Vertical || i + 1 == values.Length ? width - inset :
                         metricStarts[i + 1] - gap;

@@ -211,9 +211,7 @@ sealed class HeatingWidget : Form
                 g.FillPath(background, path);
                 g.TextRenderingHint = style.BackgroundOpacity == 100
                     ? System.Drawing.Text.TextRenderingHint.ClearTypeGridFit
-                    : style.BackgroundOpacity == 0
-                        ? System.Drawing.Text.TextRenderingHint.SingleBitPerPixelGridFit
-                        : System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+                    : System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
                 using (var center = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
                 using (var left = new StringFormat { LineAlignment = StringAlignment.Center })
                 for (int i = 0; i < captions.Length; i++)

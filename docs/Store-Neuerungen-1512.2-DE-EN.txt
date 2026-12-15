@@ -1,0 +1,13 @@
+Desktop Widgets for Home Assistant · 1.1.0 · 15.12.2026
+
+Deutsch (Deutschland)
+
+Build 1512.2 – Beschriftungen und Messwerte sind bei vollständig transparentem Widget-Hintergrund durch geglättete Schriftkanten besser lesbar. Die gewählten Symbolfarben bleiben erhalten.
+
+Build 1512.1 – Beim Hinzufügen einer Solarkachel erscheint sofort eine Ladeanzeige. Sind alle Solarprofile bereits belegt, bleibt die neue Kachel erhalten und verwendet das Standardprofil.
+
+English (United States)
+
+Build 1512.2 – Smoother text edges make labels and readings easier to read on fully transparent widget backgrounds. Your selected icon colors stay the same.
+
+Build 1512.1 – New solar widgets now show a loading message immediately. If all solar profiles are already in use, the new widget stays on the board and uses the default profile.

@@ -6,7 +6,11 @@
 
 Unabhängige Windows-App für Home Assistant. Die Widgets liegen frei positionierbar auf dem Desktop. Das Programm-Icon im Infobereich öffnet per Rechtsklick das Menü **Widget hinzufügen**.
 
-**Quellcode-Stand Version 1.1.0 · Build 0312.2.** Die App ist auf Deutsch und Englisch verfügbar. Die Sprache lässt sich in den Programmeinstellungen wählen.
+**Version 1.1.0 · Build 1512.2** · [Versionshinweise / Release notes (DE/EN)](docs/Store-Neuerungen-1512.2-DE-EN.txt)
+
+Beschriftungen und Messwerte sind auf vollständig transparenten Desktop-Widgets durch geglättete Schriftkanten besser lesbar. Die gewählten Symbolfarben bleiben erhalten.
+
+Die App ist auf Deutsch und Englisch verfügbar. Die Sprache lässt sich in den Programmeinstellungen wählen.
 
 ## Windows-Widgetboard
 
