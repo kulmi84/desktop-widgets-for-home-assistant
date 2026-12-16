@@ -679,8 +679,7 @@ sealed class BoardProperties : BoardSettingsWindow
             bool control = BoardSelection.IsSwitch(id) || BoardSelection.IsButton(id);
             return previewType.SelectedIndex == 1 && !control || previewType.SelectedIndex == 2 && control ? "" : id;
         }).ToArray();
-        int limit = twoColumns ? BoardSelection.TwoColumnCapacity : small ? BoardSelection.SmallCapacity : previewSize.SelectedIndex == 2
-            ? BoardSelection.Capacity : BoardSelection.MediumCapacity;
+        int limit = BoardSelection.VisibleCapacity(small, twoColumns);
         bool contacts = ids.Any(IsPreviewContact);
         string title = small ? Draft(compactTitle) : Draft(description);
         if (small && !contacts && title.Length == 0) title = Draft(description);
@@ -692,6 +691,7 @@ sealed class BoardProperties : BoardSettingsWindow
         }
         int count = Math.Min(limit, ids.Count(id => id.Length != 0));
         bool dense = !twoColumns && !small && count > BoardSelection.SmallCapacity;
+        bool tight = dense && BoardSelection.ReduceRowSpacing(count);
         var right = twoColumns ? BoardWidgetText.RightColumns(Enumerable.Range(0, ids.Length)
             .Where(i => ids[i].Length != 0).Take(count).ToArray(), columnRows.Select(row =>
                 Math.Max(0, Array.IndexOf(columnNames, Draft(row)))).ToArray()) : new bool[count];
@@ -722,7 +722,13 @@ sealed class BoardProperties : BoardSettingsWindow
             bool stacked = twoColumns || (!dense && !customStyle && (!small ||
                 (highlighted && count == 1 && !contact && customCaption.Length == 0)));
             bool standardStack = twoColumns || (stacked && !small && !highlighted);
-            float rowHeight = twoColumns ? 36 : stacked ? (standardStack ? 38 : 52) : fontSize + 9;
+            if (dense)
+            {
+                string size = BoardSelection.ListFont(count, fontSize <= 12 ? "Small" : fontSize > 16 ? "Large" : "Default");
+                fontSize = size == "Small" ? 12 : size == "Large" ? 19 : 14;
+            }
+            float rowHeight = twoColumns ? 36 : stacked ? (standardStack ? 38 : 52)
+                : dense ? (fontSize <= 12 ? 18 : fontSize <= 16 ? 22 : 25) : fontSize + 9;
             var row = new RectangleF(9 + columnX, y, columnWidth, rowHeight);
             previewRows[i] = row;
             var selected = table.CurrentRow;
@@ -735,7 +741,7 @@ sealed class BoardProperties : BoardSettingsWindow
             if (effectiveIcon.Length == 0 && BoardSelection.IsSwitch(id))
                 effectiveIcon = id.StartsWith("light.", StringComparison.Ordinal) ? "lightbulb" : "toggle-switch-off";
             var state = graphics.Save();
-            float iconSize = standardStack ? 18 : small ? (fontSize >= 19 ? 25 : fontSize <= 12 ? 18 : 22) : 22;
+            float iconSize = dense ? rowHeight : standardStack ? 18 : small ? (fontSize >= 19 ? 25 : fontSize <= 12 ? 18 : 22) : 22;
             graphics.TranslateTransform(14 + columnX, y + (rowHeight - iconSize) / 2);
             graphics.ScaleTransform(iconSize / 32f, iconSize / 32f);
             if (effectiveIcon == "garage" || effectiveIcon == "door" || effectiveIcon == "window-closed")
@@ -756,7 +762,7 @@ sealed class BoardProperties : BoardSettingsWindow
                 columnWidth + 1 - valueX, stacked && !hideName ? rowHeight - labelHeight : rowHeight),
                 stacked && highlighted && !twoColumns ? 25 : fontSize, standardStack ? foreground : contact ? (light ? Color.FromArgb(38, 116, 49) : Color.FromArgb(108, 202, 100)) : ink, true,
                 !stacked && !hideName ? StringAlignment.Far : StringAlignment.Near);
-            columnY[column] += rowHeight + 4;
+            columnY[column] += rowHeight + (tight ? 0 : 4);
         }
         if (twoColumns && columnDivider.Checked && right.Any(value => value) && right.Any(value => !value))
             using (var divider = new Pen(secondary))

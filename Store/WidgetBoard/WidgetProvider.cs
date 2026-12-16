@@ -301,9 +301,8 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
                 bool twoColumns = definition == TwoColumnsDefinition;
                 int layoutIndex = twoColumns ? 3 : small ? 0 : size == WidgetSize.Large ? 2 : 1;
                 bool highlighted = text.HighlightFor(layoutIndex, !twoColumns && selected.HighlightValues);
-                int visibleCapacity = twoColumns ? BoardSelection.TwoColumnCapacity : small ? BoardSelection.SmallCapacity
-                    : size == WidgetSize.Large ? BoardSelection.Capacity : BoardSelection.MediumCapacity;
-                var slots = (selected.Entities ?? []).Take(twoColumns ? BoardSelection.TwoColumnCapacity : BoardSelection.Capacity)
+                int visibleCapacity = BoardSelection.VisibleCapacity(small, twoColumns);
+                var slots = (selected.Entities ?? []).Take(BoardSelection.TwoColumnCapacity)
                     .Select((entity, index) => (entity, index))
                     .Where(slot => slot.entity != null && AllowsEntity(definition, slot.entity) &&
                         (!hasControl || slot.entity != control)).Take(visibleCapacity).ToArray();
@@ -380,7 +379,7 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
                     else if (dense || hideName || !string.IsNullOrWhiteSpace(fontSize)
                         || (small && (!string.IsNullOrWhiteSpace(icon) || !string.IsNullOrWhiteSpace(customCaption) || contact)))
                         card.AddCompactStatus(entities[i], readings[i], caption, actionForRow ?? card.EntityAction(entities[i], readings[i]?.State),
-                            hideName, dense && string.IsNullOrWhiteSpace(fontSize) ? "Small" : fontSize, icon);
+                            hideName, dense && string.IsNullOrWhiteSpace(fontSize) ? "Small" : fontSize, icon, entities.Length);
                     else if (highlighted)
                         card.AddHighlightedEntity(entities[i], readings[i], i, entities.Length, caption, actionForRow, icon);
                     else card.Add(entities[i], readings[i], caption, actionForRow, icon);

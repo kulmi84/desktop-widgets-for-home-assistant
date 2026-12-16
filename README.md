@@ -6,9 +6,9 @@
 
 Unabhängige Windows-App für Home Assistant. Die Widgets liegen frei positionierbar auf dem Desktop. Das Programm-Icon im Infobereich öffnet per Rechtsklick das Menü **Widget hinzufügen**.
 
-**Version 1.1.0 · Build 1512.2** · [Versionshinweise / Release notes (DE/EN)](docs/Store-Neuerungen-1512.2-DE-EN.txt)
+**Version 1.1.0 · Build 1712** · [Versionshinweise / Release notes (DE/EN)](docs/Store-Neuerungen-1712-DE-EN.txt)
 
-Beschriftungen und Messwerte sind auf vollständig transparenten Desktop-Widgets durch geglättete Schriftkanten besser lesbar. Die gewählten Symbolfarben bleiben erhalten.
+Mittlere und große Listen zeigen bis zu zwölf Schalter und Sensoren, kleine Listen bis zu drei. [Bekanntes Problem beim Hinzufügen im Windows-Widgetboard](https://github.com/kulmi84/desktop-widgets-for-home-assistant/issues/3).
 
 Die App ist auf Deutsch und Englisch verfügbar. Die Sprache lässt sich in den Programmeinstellungen wählen.
 
@@ -17,7 +17,7 @@ Die App ist auf Deutsch und Englisch verfügbar. Die Sprache lässt sich in den 
 Die MSIX-Ausgabe bietet unter Windows 11 ein natives **Home Assistant**-Widget für das Widgetboard. Die frei positionierbaren Desktop-Widgets sind weiterhin über das Infobereichssymbol verfügbar.
 
 1. In der App unter **Einstellungen → Verbindung einrichten…** mit Home Assistant verbinden.
-2. Unter **Einstellungen → Windows-Widgetboard…** bis zu drei Entitäten auswählen und speichern. Sensoren und Binärsensoren zeigen ihren Zustand an. Schalter, Lampen, Helfer vom Typ `input_boolean` und Ventilatoren lassen sich ein- und ausschalten.
+2. Unter **Einstellungen → Windows-Widgetboard…** bis zu zwölf Entitäten auswählen und speichern. Sensoren und Binärsensoren zeigen ihren Zustand an. Schalter, Lampen, Helfer vom Typ `input_boolean` und Ventilatoren lassen sich ein- und ausschalten.
 3. Das Windows-Widgetboard über die Taskleiste oder mit **Windows + W** öffnen und **Home Assistant** hinzufügen.
 
 Das Widget aktualisiert die Werte beim Öffnen und alle 15 Sekunden, solange es aktiv ist. Windows zeichnet die Karte in der aktuellen Anzeigeskalierung und im gewählten Windows-Design.

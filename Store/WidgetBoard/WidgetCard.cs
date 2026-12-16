@@ -239,13 +239,14 @@ sealed class WidgetCard(bool compact = false, bool large = false)
         BoardSelection.ContactIconFromId(entity) == "garage";
 
     internal void AddCompactStatus(string entity, EntityState? reading, string? caption, object? action,
-        bool hideName = false, string? fontSize = null, string? customIcon = null)
+        bool hideName = false, string? fontSize = null, string? customIcon = null, int rowCount = 1)
     {
         var (name, value, state, contact) = Describe(entity, reading);
         int color = contact && state is "on" or "off" ? (state == "on" ? 0 : 2) : 1;
         string icon = ResolveIcon(entity, reading, state, contact, customIcon);
         string label = string.IsNullOrWhiteSpace(caption) ? name : caption;
         string size = fontSize is "Small" or "Large" ? fontSize : "Default";
+        size = BoardSelection.ListFont(rowCount, size);
         var columns = new List<object>();
         if (icon != "none") columns.Add(IconColumn(icon, color, sizeOverride: size == "Large" ? 25 : size == "Small" ? 18 : 22));
         if (!hideName) columns.Add(new { type = "Column", width = "stretch", verticalContentAlignment = "Center", items = new[] {
@@ -255,7 +256,7 @@ sealed class WidgetCard(bool compact = false, bool large = false)
                 color = HighlightColors[color], wrap = true, maxLines = 1 } } });
         var row = new Dictionary<string, object>
         {
-            ["type"] = "ColumnSet", ["spacing"] = "Small", ["columns"] = columns
+            ["type"] = "ColumnSet", ["spacing"] = BoardSelection.ReduceRowSpacing(rowCount) ? "None" : "Small", ["columns"] = columns
         };
         if (action != null) AddActionRow(row, action);
         else body.Add(row);

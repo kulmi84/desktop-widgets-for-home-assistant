@@ -6,9 +6,22 @@ using System.Text.RegularExpressions;
 static class BoardSelection
 {
     internal const int SmallCapacity = 3;
-    internal const int MediumCapacity = 6;
-    internal const int Capacity = 8;
     internal const int TwoColumnCapacity = 12;
+    internal static int VisibleCapacity(bool small, bool twoColumns)
+    {
+        return small && !twoColumns ? SmallCapacity : TwoColumnCapacity;
+    }
+
+    internal static bool ReduceRowSpacing(int count)
+    {
+        return count >= 9;
+    }
+
+    internal static string ListFont(int count, string size)
+    {
+        if (count > 10) return "Small";
+        return ReduceRowSpacing(count) && size == "Large" ? "Default" : size;
+    }
     internal const int MaxDecimalPlaces = 6;
     internal static readonly string[] SolarLabels = { "PV + BKW", UiText.Get("Hausverbrauch", "Home consumption"),
         UiText.Get("Akku", "Battery") };

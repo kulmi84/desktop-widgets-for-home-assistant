@@ -1,0 +1,9 @@
+Deutsch (Deutschland) – Version 1.1.0 · Build 1712
+
+Mittlere und große Listen im Windows-Widgetboard zeigen bis zu zwölf Schalter und Sensoren. Ab neun Einträgen werden die Abstände kleiner, ab elf verwendet die Liste kleine Schrift. Kleine Listen zeigen weiterhin bis zu drei Einträge.
+Bekanntes Problem #3 – Auf manchen Rechnern hängt das Widgetboard beim Hinzufügen. Nach dem Neustart können mehrere Kopien erscheinen.
+
+English (United States) – Version 1.1.0 · Build 1712
+
+Medium and large lists on the Windows widgets board now show up to twelve switches and sensors. Spacing tightens at nine entries, and lists use small text at eleven. Small lists still show up to three entries.
+Known issue #3 – On some PCs, the widgets board freezes when adding a widget. Multiple copies may appear after restarting the board.
