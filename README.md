@@ -6,9 +6,9 @@
 
 Unabhängige Windows-App für Home Assistant. Die Widgets liegen frei positionierbar auf dem Desktop. Das Programm-Icon im Infobereich öffnet per Rechtsklick das Menü **Widget hinzufügen**.
 
-**Version 1.1.0 · Build 1712** · [Versionshinweise / Release notes (DE/EN)](docs/Store-Neuerungen-1712-DE-EN.txt)
+**Version 1.1.0 · Build 2012** · [Versionshinweise / Release notes (DE/EN)](docs/Store-Neuerungen-2012-DE-EN.txt)
 
-Mittlere und große Listen zeigen bis zu zwölf Schalter und Sensoren, kleine Listen bis zu drei. [Bekanntes Problem beim Hinzufügen im Windows-Widgetboard](https://github.com/kulmi84/desktop-widgets-for-home-assistant/issues/3).
+Mittlere und große Listen zeigen bis zu zwölf Schalter und Sensoren, kleine Listen bis zu drei. Das Hinzufügen im Windows-Widgetboard hängt nicht mehr ([#3](https://github.com/kulmi84/desktop-widgets-for-home-assistant/issues/3)).
 
 Die App ist auf Deutsch und Englisch verfügbar. Die Sprache lässt sich in den Programmeinstellungen wählen.
 

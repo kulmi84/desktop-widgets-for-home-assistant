@@ -1,0 +1,11 @@
+Deutsch (Deutschland) – Version 1.1.0 · Build 2012
+
+Behoben #3 – Das Windows-Widgetboard hängt beim Hinzufügen eines Home-Assistant-Widgets nicht mehr. Ursache waren zu lange interne Widget-IDs: Mit dem Store-Paketnamen überschritten sie 128 Zeichen, und Windows blockierte dann beim Hinzufügen.
+Bereits im Widgetboard angeheftete Home-Assistant-Widgets aus älteren Versionen müssen nach dem Update einmal neu hinzugefügt werden.
+Leere Kopien, die ein früherer Hänger hinterlassen hat, entfernt die App beim nächsten Start des Widgetboards automatisch. Einzeln hinzugefügte Widgets bleiben erhalten.
+
+English (United States) – Version 1.1.0 · Build 2012
+
+Fixed #3 – The Windows widgets board no longer freezes when adding a Home Assistant widget. Internal widget IDs were too long: with the Store package name they exceeded 128 characters, which made Windows block while adding.
+Home Assistant widgets already pinned to the widgets board by an earlier version must be added again once after the update.
+Empty copies left by an earlier freeze are removed automatically the next time the widgets board starts. Widgets added individually are kept.

@@ -31,7 +31,7 @@
         </com:Extension>
         <uap3:Extension Category="windows.appExtension">
           <uap3:AppExtension Name="com.microsoft.windows.widgets" DisplayName="Home Assistant"
-                             Id="HomeAssistantWidgetBoard" PublicFolder="Assets">
+                             Id="HA" PublicFolder="Assets">
             <uap3:Properties>
               <WidgetProvider>
                 <ProviderIcons><Icon Path="Assets\Logo50.png" /></ProviderIcons>

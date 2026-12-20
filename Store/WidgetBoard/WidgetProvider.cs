@@ -41,14 +41,32 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
     {
         try
         {
-            var widgets = WidgetManager.GetDefault().GetWidgetInfos() ?? [];
+            var manager = WidgetManager.GetDefault();
+            var widgets = manager.GetWidgetInfos() ?? [];
             WidgetDiagnostics.Record($"Recovering {widgets.Length} widgets");
+            // When "Add widget" stalls in Windows before this provider is activated, the board retries and
+            // pins several empty copies of the same widget. Only widgets this provider never set up (no card,
+            // no CustomState, no CreateWidget yet) count; one of each definition and size is kept.
+            var neverSetUp = new HashSet<(string Definition, WidgetSize Size)>();
             foreach (var info in widgets)
             {
                 var context = info.WidgetContext;
                 string id = context.Id;
+                WidgetDiagnostics.Record($"Recovered {context.DefinitionId}/{context.Size}: " +
+                    $"card={!string.IsNullOrEmpty(info.Template)} state={!string.IsNullOrEmpty(info.CustomState)}");
                 if (string.IsNullOrEmpty(info.Template))
                 {
+                    if (string.IsNullOrEmpty(info.CustomState) && !awaitingFirstCard.ContainsKey(id) &&
+                        !neverSetUp.Add((context.DefinitionId, context.Size)))
+                    {
+                        try
+                        {
+                            manager.DeleteWidget(id);
+                            WidgetDiagnostics.Record("Duplicate empty widget removed");
+                        }
+                        catch (Exception error) { WidgetDiagnostics.Record("Duplicate empty widget removal failed", error); }
+                        continue;
+                    }
                     WidgetDiagnostics.Record("Widget without card recovered");
                     BeginInitialSetup(id, context.DefinitionId, context.Size);
                 }
@@ -98,7 +116,7 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
                     WidgetDiagnostics.Record("Profile selection returned");
                     if (active.TryGetValue(id, out var widget))
                     {
-                        await UpdateAsync(id, widget.Definition, widget.Size, initialProfile: initialProfile);
+                        await UpdateAsync(id, widget.Definition, widget.Size, initialProfile: initialProfile, initial: true);
                         WidgetDiagnostics.Record("Initial data update returned");
                     }
                 }
@@ -253,7 +271,7 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
     }
 
     static async Task UpdateAsync(string id, string definition, WidgetSize size, string? verb = null,
-        string? action = null, string? initialProfile = null)
+        string? action = null, string? initialProfile = null, bool initial = false)
     {
         var card = new WidgetCard(size == WidgetSize.Small, size == WidgetSize.Large);
         BoardProfile[]? profiles = null;
@@ -267,6 +285,8 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
             {
                 profiles = solar ? config.SolarChoices() : ProfilesFor(config, definition);
                 profileId = initialProfile ?? ProfileId(WidgetManager.GetDefault().GetWidgetInfo(id).CustomState);
+                // CustomState marks the widget as set up, so recovery never treats it as an empty duplicate.
+                if (initial) saveProfile ??= profileId;
                 if (verb == "select-profile" && action != null)
                 {
                     using var selection = JsonDocument.Parse(action);
