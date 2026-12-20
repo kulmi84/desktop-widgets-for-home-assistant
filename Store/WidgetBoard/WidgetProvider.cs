@@ -410,8 +410,9 @@ sealed class WidgetProvider : IWidgetProvider, IWidgetProvider2
                     card.AddControl(control, await controlTask, text.ActionCaption);
             }
         }
-        catch (Exception)
+        catch (Exception error)
         {
+            WidgetDiagnostics.Record("Card update failed", error);
             card = new WidgetCard();
             card.Message(UiText.Get("Home Assistant nicht erreichbar. Verbindung in der App prüfen.",
                 "Home Assistant is unavailable. Check the connection in the app."));

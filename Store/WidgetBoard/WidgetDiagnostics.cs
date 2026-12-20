@@ -13,6 +13,10 @@ static class WidgetDiagnostics
                 if (new FileInfo(path) is { Exists: true, Length: > 65536 })
                     File.WriteAllText(path, "");
                 string result = error == null ? "" : $" {error.GetType().Name} 0x{error.HResult:X8}";
+                if (error?.GetBaseException() is { } inner && inner != error)
+                    result += $" <- {inner.GetType().Name} 0x{inner.HResult:X8}";
+                if (error is HttpRequestException { StatusCode: { } status })
+                    result += $" HTTP {(int)status}";
                 File.AppendAllText(path, $"{DateTime.UtcNow:O} {ReleaseVersion.Build} {step}{result}{Environment.NewLine}");
             }
         }
